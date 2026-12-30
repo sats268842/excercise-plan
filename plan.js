@@ -9,27 +9,27 @@ const PLAN_START = new Date(2027, 0, 4)
 
 const warmUp = ['Warm-up walk', 5 * MIN, 4.5]
 const coolDown = ['Cool-down walk', 5 * MIN, 4.5]
-const run = minutes => ['Run', minutes * MIN, 7.5]
+const run = (minutes, speed = 7.5) => [speed > 7.5 ? 'Fast run' : 'Run', minutes * MIN, speed]
 const walk = minutes => ['Walk', minutes * MIN, 5]
 const brisk = minutes => ['Brisk walk', minutes * MIN, 6.2]
 const repeat = (times, ...steps) => ({ times, steps })
 const strides = { times: 4, steps: [['Stride', 20, 8.5], walk(1)], lastWalk: true }
 
-// Running on Tuesday, Thursday and Saturday. Weeks 1 to 9 are NHS Couch to 5K.
-const same = main => [main, main, main]
+// Tuesday builds speed, Thursday and Saturday build time. Weeks 4 and 8 are lighter so the legs catch up.
+const WALK_RUN = 'Run/walk intervals', STRIDES = 'Easy run with strides', SPEED = 'Speed intervals', TEMPO = 'Tempo run'
 const RUNS = [
-  same([repeat(8, run(1), walk(1.5))]),
-  same([repeat(6, run(1.5), walk(2))]),
-  same([repeat(2, run(1.5), walk(1.5), run(3), walk(3))]),
-  same([repeat(2, run(3), walk(1.5), run(5), walk(2.5))]),
-  [[repeat(3, run(5), walk(3))], [repeat(2, run(8), walk(5))], [run(20)]],
-  [[run(5), walk(3), run(8), walk(3), run(5)], [repeat(2, run(10), walk(3))], [run(25)]],
-  same([run(25)]),
-  same([run(28)]),
-  same([run(30)]),
-  [[run(30)], [run(30)], [run(33)]],
-  [[run(30), strides], [run(30)], [run(36)]],
-  [[run(30), strides], [run(30)], [run(39)]]
+  { tue: [WALK_RUN, repeat(6, run(2), walk(2))], thu: [repeat(4, run(3), walk(2))], sat: [repeat(4, run(3), walk(2))] },
+  { tue: [WALK_RUN, repeat(5, run(3), walk(2))], thu: [repeat(3, run(5), walk(2.5))], sat: [repeat(3, run(5), walk(2.5))] },
+  { tue: [WALK_RUN, repeat(6, run(3), walk(1.5))], thu: [repeat(3, run(6), walk(2))], sat: [repeat(2, run(10), walk(3))] },
+  { tue: [WALK_RUN, repeat(5, run(3), walk(1.5))], thu: [repeat(2, run(8), walk(3))], sat: [run(20)] },
+  { tue: [WALK_RUN, repeat(5, run(4), walk(2))], thu: [repeat(2, run(10), walk(2))], sat: [run(25)] },
+  { tue: [WALK_RUN, repeat(4, run(5), walk(2))], thu: [run(22)], sat: [run(28)] },
+  { tue: [WALK_RUN, repeat(5, run(5), walk(2))], thu: [run(25)], sat: [run(30)] },
+  { tue: [STRIDES, run(20), strides], thu: [run(20)], sat: [run(25)] },
+  { tue: [SPEED, repeat(4, run(4, 8), walk(2))], thu: [run(28)], sat: [run(33)] },
+  { tue: [SPEED, repeat(5, run(3, 8.5), walk(2))], thu: [run(30)], sat: [run(36)] },
+  { tue: [TEMPO, repeat(2, run(10, 8), walk(2))], thu: [run(30)], sat: [run(39)] },
+  { tue: [TEMPO, run(20, 8)], thu: [run(30)], sat: [run(42)] }
 ]
 
 const ABOUT = {
@@ -41,6 +41,18 @@ const ABOUT = {
     what: 'Short runs with walking breaks. The runs get longer over the weeks, until you no longer need the breaks.',
     why: 'The breaks let you do more running in total than you could in one go. Building up slowly gives your shins, calves and knees time to get used to the impact.',
     how: 'Take quick, light steps, and keep walking during the breaks. If you cannot say a short sentence while running, slow down by 0.2 or 0.3 km/h.' },
+  'Easy run/walk': {
+    what: 'Longer, gentle runs with walking breaks.',
+    why: 'It gets your legs used to running for longer at a time. Tuesday builds speed and this day builds stamina.',
+    how: 'Run more gently than on Tuesday. You should be able to say a short sentence. If you cannot, slow down by 0.2 or 0.3 km/h.' },
+  'Speed intervals': {
+    what: 'A few minutes of fast running, then an easy walk, repeated.',
+    why: 'Hard efforts of a few minutes push your heart and lungs more than steady running does. That makes your easy speed feel easier.',
+    how: 'The fast parts should feel hard, with only a few words possible. Keep every repeat at the same speed. If the last one falls apart, start 0.3 km/h slower next time.' },
+  'Tempo run': {
+    what: 'A longer stretch at one firm, steady speed.',
+    why: 'It teaches your body to hold a faster speed before it tires.',
+    how: 'Aim for comfortably hard. You should manage short phrases but not a chat. Slow down if your breathing gets out of control.' },
   'Recovery walk': {
     what: 'An easy walk between two harder days.',
     why: 'It keeps you moving while your legs recover from running.',
@@ -73,15 +85,14 @@ const flat = main => main.flatMap(item => item.times
   : [item])
 
 function week(number) {
-  const [tue, thu, sat] = RUNS[number - 1]
-  const nonstop = main => main[0][0] === 'Run' && !main.some(item => item[0] === 'Walk')
-  const weekday = main => main.includes(strides) ? 'Easy run with strides' : nonstop(main) ? 'Easy run' : 'Run/walk intervals'
+  const { tue: [tueName, ...tue], thu, sat } = RUNS[number - 1]
+  const nonstop = main => !main[0].times
   const session = (day, name, main, strength) => ({ day, name, strength, main: [warmUp, ...main, coolDown] })
   return [
     session('Monday', 'Steady brisk walk', [brisk(40)], true),
-    session('Tuesday', weekday(tue), tue),
+    session('Tuesday', tueName, tue),
     { day: 'Wednesday', name: 'Recovery walk', main: [walk(35)] },
-    session('Thursday', weekday(thu), thu, true),
+    session('Thursday', nonstop(thu) ? 'Easy run' : 'Easy run/walk', thu, true),
     { day: 'Friday', name: 'Rest day' },
     session('Saturday', nonstop(sat) ? 'Long run' : 'Long run/walk',
       [...sat, brisk(SATURDAY_MIN - 10 - minutes(flat(sat)))]),
