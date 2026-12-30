@@ -7,6 +7,7 @@ const MIN = 60
 const STRENGTH_MIN = 30
 
 const warmUp = ['Warm-up walk', 5 * MIN, 4.5]
+const longWarmUp = [warmUp, ['Brisk walk', 5 * MIN, 6.2]]
 const coolDown = ['Cool-down walk', 5 * MIN, 4.5]
 const run = (minutes, speed, name = 'Run') => [name, minutes * MIN, speed]
 const walk = minutes => ['Walk', minutes * MIN, 5]
@@ -18,7 +19,7 @@ const WEEK = [
     why: 'Easy minutes build the stamina that the harder days rest on, without tiring you for Tuesday.',
     how: 'You should be able to talk in full sentences. If not, slow down by 0.2 km/h.' },
   { day: 'Tuesday', name: 'VO2 max intervals',
-    main: [warmUp, repeat(5, run(3, 8, 'Fast run'), walk(2)), coolDown],
+    main: [...longWarmUp, repeat(5, run(3, 8, 'Fast run'), walk(2)), coolDown],
     what: 'Five fast runs with a walk after each one.',
     why: 'VO2 max is the most oxygen your body can use. Time spent breathing hard raises it, and then your easy speed feels easier.',
     how: 'You should manage only a few words. On your first two Tuesdays, do four fast runs and walk the fifth.',
@@ -28,7 +29,7 @@ const WEEK = [
     why: 'It keeps you moving while your legs recover from running.',
     how: 'Keep it gentle. If it feels like exercise, slow down.' },
   { day: 'Thursday', name: 'Tempo intervals', strength: true,
-    main: [warmUp, repeat(4, run(5, 7.5, 'Tempo run'), walk(2)), coolDown],
+    main: [...longWarmUp, repeat(4, run(5, 7.5, 'Tempo run'), walk(2)), coolDown],
     what: 'A tempo run split into four parts. Tempo means comfortably hard, between easy and fast.',
     why: 'It trains you to hold a quicker speed for longer before you tire.',
     how: 'You should be able to say a short sentence, but not chat. If you cannot, slow down by 0.2 km/h.',
@@ -41,7 +42,7 @@ const WEEK = [
     what: 'Your longest run of the week, without a break.',
     why: 'It builds endurance, so shorter runs feel easier.',
     how: 'Keep it as easy as Monday. You should finish feeling that you could do ten more minutes.',
-    next: 'Raise the speed by 0.2 km/h. Stop at 7.5.' },
+    next: 'Raise the speed by 0.2 km/h. Stop at 7.0, so it stays easy.' },
   { day: 'Sunday', name: 'Rest day',
     what: 'No workout. Normal daily movement is fine.',
     why: 'Your muscles and bones repair and get stronger while you rest.',
