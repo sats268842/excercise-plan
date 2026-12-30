@@ -35,7 +35,7 @@ const RUNS = [
 const ABOUT = {
   'Steady brisk walk': {
     what: 'A walk at one steady, quick speed.',
-    why: 'It trains your heart and builds stamina with less impact than running. That keeps your legs fresh for Tuesday.',
+    why: 'It trains your heart and builds stamina with less impact than running. That keeps your legs fresh for your next run.',
     how: 'Walk tall and let your arms swing. You should be able to talk in full sentences.' },
   'Run/walk intervals': {
     what: 'Short runs with walking breaks. The runs get longer over the weeks, until you no longer need the breaks.',
@@ -93,7 +93,7 @@ function week(number) {
     session('Tuesday', tueName, tue),
     { day: 'Wednesday', name: 'Recovery walk', main: [walk(35)] },
     session('Thursday', nonstop(thu) ? 'Easy run' : 'Easy run/walk', thu, true),
-    { day: 'Friday', name: 'Rest day' },
+    session('Friday', 'Steady brisk walk', [brisk(25)]),
     session('Saturday', nonstop(sat) ? 'Long run' : 'Long run/walk',
       [...sat, brisk(SATURDAY_MIN - 10 - minutes(flat(sat)))]),
     { day: 'Sunday', name: 'Rest day' }
