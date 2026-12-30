@@ -7,43 +7,42 @@ const MIN = 60
 const STRENGTH_MIN = 30
 
 const warmUp = ['Warm-up walk', 5 * MIN, 4.5]
+const longWarmUp = [warmUp, ['Brisk walk', 5 * MIN, 6.2]]
 const coolDown = ['Cool-down walk', 5 * MIN, 4.5]
-const run = minutes => ['Run', minutes * MIN, 7.5]
+const run = (minutes, speed, name = 'Run') => [name, minutes * MIN, speed]
 const walk = minutes => ['Walk', minutes * MIN, 5]
-const brisk = minutes => ['Brisk walk', minutes * MIN, 6.2]
 const repeat = (times, ...steps) => ({ times, steps })
 
-const BRISK_WALK = {
-  name: 'Steady brisk walk',
-  what: 'A walk at one steady, quick speed.',
-  why: 'It trains your heart and builds stamina with less impact than running. That keeps your legs fresh for your next run.',
-  how: 'Walk tall and let your arms swing. You should be able to talk in full sentences.' }
-
 const WEEK = [
-  { ...BRISK_WALK, day: 'Monday', strength: true, main: [warmUp, brisk(40), coolDown] },
-  { day: 'Tuesday', name: 'Speed intervals',
-    main: [warmUp, repeat(6, run(2), walk(2)), coolDown],
-    what: 'Short, fast runs with a walk after each one.',
-    why: 'Hard efforts push your heart and lungs more than steady exercise does. That makes your easy speed feel easier.',
-    how: 'Keep all six runs at the same speed. The last one should feel hard, but not fall apart.',
-    next: 'Raise the run speed by 0.2 km/h. Stop at 9.0.' },
+  { day: 'Monday', name: 'Easy run', strength: true, main: [warmUp, run(40, 6.6, 'Easy run'), coolDown],
+    what: 'A steady run at a comfortable speed.',
+    why: 'Easy minutes build the stamina that the harder days rest on, without tiring you for Tuesday.',
+    how: 'You should be able to talk in full sentences. If not, slow down by 0.2 km/h.' },
+  { day: 'Tuesday', name: 'VO2 max intervals',
+    main: [...longWarmUp, repeat(5, run(3, 8, 'Fast run'), walk(2)), coolDown],
+    what: 'Five fast runs with a walk after each one.',
+    why: 'VO2 max is the most oxygen your body can use. Time spent breathing hard raises it, and then your easy speed feels easier.',
+    how: 'You should manage only a few words. On your first two Tuesdays, do four fast runs and walk the fifth.',
+    next: 'Raise the fast runs by 0.2 km/h. Stop at 9.0.' },
   { day: 'Wednesday', name: 'Recovery walk', main: [walk(35)],
     what: 'An easy walk between two harder days.',
     why: 'It keeps you moving while your legs recover from running.',
     how: 'Keep it gentle. If it feels like exercise, slow down.' },
-  { day: 'Thursday', name: 'Easy run/walk', strength: true,
-    main: [warmUp, repeat(5, run(3), walk(2)), coolDown],
-    what: 'Longer, gentle runs with walk breaks.',
-    why: 'It gets your shins, calves and knees used to running for longer at a time.',
-    how: 'Take quick, light steps. If you cannot say a short sentence, slow down by 0.2 or 0.3 km/h.',
-    next: 'Keep running through one walk break. Add one more break each time, until you run the whole 25 minutes.' },
-  { ...BRISK_WALK, day: 'Friday', main: [warmUp, brisk(25), coolDown] },
-  { day: 'Saturday', name: 'Long run/walk',
-    main: [warmUp, repeat(10, run(2), brisk(3)), coolDown],
-    what: 'Your longest session, switching between running and brisk walking.',
-    why: 'More time on your feet builds endurance. The brisk walks add that time with less impact than running.',
-    how: 'On your first two Saturdays, run in the first five rounds and stay at the brisk walk for the rest. After that, run in all ten.',
-    next: 'Keep running through one brisk walk. Add one more each time.' },
+  { day: 'Thursday', name: 'Tempo intervals', strength: true,
+    main: [...longWarmUp, repeat(4, run(5, 7.5, 'Tempo run'), walk(2)), coolDown],
+    what: 'A tempo run split into four parts. Tempo means comfortably hard, between easy and fast.',
+    why: 'It trains you to hold a quicker speed for longer before you tire.',
+    how: 'You should be able to say a short sentence, but not chat. If you cannot, slow down by 0.2 km/h.',
+    next: 'Keep running through one walk break. Add one more each time, until it is one tempo run. Then raise the speed by 0.2 km/h and stop at 8.0.' },
+  { day: 'Friday', name: 'Brisk walk', main: [warmUp, ['Brisk walk', 25 * MIN, 6.2], coolDown],
+    what: 'A walk at one steady, quick speed.',
+    why: 'It adds easy training time between your tempo day and your long run, and keeps your legs fresh.',
+    how: 'Walk tall and let your arms swing. You should be able to talk in full sentences.' },
+  { day: 'Saturday', name: 'Long run', main: [warmUp, run(50, 6.6, 'Long run'), coolDown],
+    what: 'Your longest run of the week, without a break.',
+    why: 'It builds endurance, so shorter runs feel easier.',
+    how: 'Keep it as easy as Monday. You should finish feeling that you could do ten more minutes.',
+    next: 'Raise the speed by 0.2 km/h. Stop at 7.0, so it stays easy.' },
   { day: 'Sunday', name: 'Rest day',
     what: 'No workout. Normal daily movement is fine.',
     why: 'Your muscles and bones repair and get stronger while you rest.',
@@ -67,7 +66,7 @@ function time(seconds) {
 
 // Colour shows effort: easy walking, brisk walking, running.
 const effort = speed => speed <= 5 ? 'walk' : speed < 7 ? 'easy' : 'fast'
-const TOP_SPEED = 7.5
+const TOP_SPEED = 8
 
 const stepRow = ([name, seconds, speed]) => `
   <li class="row step"><i class="dot ${effort(speed)}"></i><span class="name">${name}</span>
