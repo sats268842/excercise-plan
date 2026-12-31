@@ -14,31 +14,31 @@ const walk = minutes => ['Walk', minutes * MIN, 5]
 const repeat = (times, ...steps) => ({ times, steps })
 
 const WEEK = [
-  { day: 'Monday', name: 'Easy run', strength: true, main: [warmUp, run(40, 6.6, 'Easy run'), coolDown],
+  { day: 'Monday', name: 'Easy run', watch: 'Indoor Run', strength: true, main: [warmUp, run(40, 6.6, 'Easy run'), coolDown],
     what: 'A steady run at a comfortable speed.',
     why: 'Easy minutes build the stamina that the harder days rest on, without tiring you for Tuesday.',
     how: 'You should be able to talk in full sentences. If not, slow down by 0.2 km/h.' },
-  { day: 'Tuesday', name: 'VO2 max intervals',
+  { day: 'Tuesday', name: 'VO2 max intervals', watch: 'Indoor Run',
     main: [...longWarmUp, repeat(5, run(3, 8, 'Fast run'), walk(2)), coolDown],
     what: 'Five fast runs with a walk after each one.',
     why: 'VO2 max is the most oxygen your body can use. Time spent breathing hard raises it, and then your easy speed feels easier.',
     how: 'You should manage only a few words. On your first two Tuesdays, do four fast runs and walk the fifth.',
     next: 'Raise the fast runs by 0.2 km/h. Stop at 9.0.' },
-  { day: 'Wednesday', name: 'Recovery walk', main: [walk(35)],
+  { day: 'Wednesday', name: 'Recovery walk', watch: 'Indoor Walk', main: [walk(35)],
     what: 'An easy walk after your interval day.',
     why: 'It keeps you moving while your legs recover from running.',
     how: 'Keep it gentle. If it feels like exercise, slow down.' },
-  { day: 'Thursday', name: 'Brisk walk', strength: true, main: [warmUp, ['Brisk walk', 25 * MIN, 6.2], coolDown],
+  { day: 'Thursday', name: 'Brisk walk', watch: 'Indoor Walk', strength: true, main: [warmUp, ['Brisk walk', 25 * MIN, 6.2], coolDown],
     what: 'A walk at one steady, quick speed.',
     why: 'It adds easy training time and keeps your legs fresh for your tempo day.',
     how: 'Walk tall and let your arms swing. You should be able to talk in full sentences.' },
-  { day: 'Friday', name: 'Tempo intervals',
+  { day: 'Friday', name: 'Tempo intervals', watch: 'Indoor Run',
     main: [...longWarmUp, repeat(4, run(5, 7, 'Tempo run'), walk(2)), coolDown],
     what: 'A tempo run split into four parts. Tempo means comfortably hard, between easy and fast.',
     why: 'It trains you to hold a quicker speed for longer before you tire.',
     how: 'You should be able to say a short sentence, but not chat. If you cannot, slow down by 0.2 km/h.',
     next: 'Keep running through one walk break. Add one more each time, until it is one tempo run. Then raise the speed by 0.2 km/h and stop at 8.0.' },
-  { day: 'Saturday', name: 'Long run', main: [warmUp, run(50, 6.6, 'Long run'), coolDown],
+  { day: 'Saturday', name: 'Long run', watch: 'Indoor Run', main: [warmUp, run(50, 6.6, 'Long run'), coolDown],
     what: 'Your longest run of the week, without a break.',
     why: 'It builds endurance, so shorter runs feel easier.',
     how: 'Keep it as easy as Monday. If your legs are tired from Friday, slow down by 0.2 km/h. You should finish feeling that you could do ten more minutes.',
@@ -96,6 +96,7 @@ function workout(d, isToday) {
   const card = d.main ? `
     <p class="hero-number">${time(totalSeconds(d))}</p>
     <p class="secondary">About ${km(d).toFixed(1)} km</p>
+    <p class="secondary">Apple Watch workout: <b>${d.watch}</b></p>
     ${chart(d)}${stepList(d)}` : ''
   return `<header><p class="label">${isToday ? `Today, ${d.day}` : d.day}</p><h1 tabindex="-1">${d.name}</h1></header>
     <div class="card hero">${card}${about(d)}</div>`
@@ -104,7 +105,7 @@ function workout(d, isToday) {
 const weekRow = (d, i, picked, today) => `
   <a class="row" href="#${short(d).toLowerCase()}" ${i === picked ? 'aria-current="true"' : ''}>
     <span class="day ${i === today ? 'today' : ''}">${short(d)}</span>
-    <span class="name">${d.name}${d.strength ? '<small>With strength</small>' : ''}</span>
+    <span class="name">${d.name}${d.watch ? `<small>${d.watch}${d.strength ? ' + strength' : ''}</small>` : ''}</span>
     <span class="amount">${d.main ? time(totalSeconds(d)) : ''}</span>
     <svg class="arrow" viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></a>`
 
