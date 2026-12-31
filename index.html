@@ -3,99 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e9e8f8">
+<meta name="theme-color" content="#cfd6f3">
 <title>Stride</title>
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
+<svg class="sprite" aria-hidden="true">
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e9e8f8"/><stop offset="1" stop-color="#fcdcc0"/></linearGradient>
+  <symbol id="i-run" viewBox="0 0 256 256"><path d="M152,88a32,32,0,1,0-32-32A32,32,0,0,0,152,88Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,40Zm67.31,100.68c-.61.28-7.49,3.28-19.67,3.28-13.85,0-34.55-3.88-60.69-20a169.31,169.31,0,0,1-15.41,32.34,104.29,104.29,0,0,1,31.31,15.81C173.92,186.65,184,207.35,184,232a8,8,0,0,1-16,0c0-41.7-34.69-56.71-54.14-61.85-.55.7-1.12,1.41-1.69,2.1-19.64,23.8-44.25,36.18-71.63,36.18A92.29,92.29,0,0,1,31.2,208,8,8,0,0,1,32.8,192c25.92,2.58,48.47-7.49,67-30,12.49-15.14,21-33.61,25.25-47C86.13,92.35,61.27,111.63,61,111.84A8,8,0,1,1,51,99.36c1.5-1.2,37.22-29,89.51,6.57,45.47,30.91,71.93,20.31,72.18,20.19a8,8,0,1,1,6.63,14.56Z"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 256 256"><path d="M152,80a32,32,0,1,0-32-32A32,32,0,0,0,152,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,32Zm64,112a8,8,0,0,1-8,8c-35.31,0-52.95-17.81-67.12-32.12-2.74-2.77-5.36-5.4-8-7.84l-13.43,30.88,37.2,26.57A8,8,0,0,1,160,176v56a8,8,0,0,1-16,0V180.12l-31.07-22.2L79.34,235.19A8,8,0,0,1,72,240a7.84,7.84,0,0,1-3.19-.67,8,8,0,0,1-4.15-10.52l54.08-124.37c-9.31-1.65-20.92,1.2-34.7,8.58a163.88,163.88,0,0,0-30.57,21.77,8,8,0,0,1-10.95-11.66c2.5-2.35,61.69-57.23,98.72-25.08,3.83,3.32,7.48,7,11,10.57C166.19,122.7,179.36,136,208,136A8,8,0,0,1,216,144Z"/></symbol>
+  <symbol id="i-barbell" viewBox="0 0 256 256"><path d="M248,120h-8V88a16,16,0,0,0-16-16H208V64a16,16,0,0,0-16-16H168a16,16,0,0,0-16,16v56H104V64A16,16,0,0,0,88,48H64A16,16,0,0,0,48,64v8H32A16,16,0,0,0,16,88v32H8a8,8,0,0,0,0,16h8v32a16,16,0,0,0,16,16H48v8a16,16,0,0,0,16,16H88a16,16,0,0,0,16-16V136h48v56a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16v-8h16a16,16,0,0,0,16-16V136h8a8,8,0,0,0,0-16ZM32,168V88H48v80Zm56,24H64V64H88V192Zm104,0H168V64h24V175.82c0,.06,0,.12,0,.18s0,.12,0,.18V192Zm32-24H208V88h16Z"/></symbol>
+  <symbol id="i-rest" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+  <symbol id="i-day" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></symbol>
+  <symbol id="i-warm" viewBox="0 0 256 256"><path d="M136,153V88a8,8,0,0,0-16,0v65a32,32,0,1,0,16,0Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,128,200Zm40-66V48a40,40,0,0,0-80,0v86a64,64,0,1,0,80,0Zm-40,98a48,48,0,0,1-27.42-87.4A8,8,0,0,0,104,138V48a24,24,0,0,1,48,0v90a8,8,0,0,0,3.42,6.56A48,48,0,0,1,128,232Z"/></symbol>
+  <symbol id="i-watch" viewBox="0 0 256 256"><path d="M208,128a79.94,79.94,0,0,0-32.7-64.47l-6.24-34.38A16,16,0,0,0,153.32,16H102.68A16,16,0,0,0,86.94,29.15L80.7,63.53a79.9,79.9,0,0,0,0,128.94l6.24,34.38A16,16,0,0,0,102.68,240h50.64a16,16,0,0,0,15.74-13.15l6.24-34.38A79.94,79.94,0,0,0,208,128ZM102.68,32h50.64l3.91,21.55a79.75,79.75,0,0,0-58.46,0ZM64,128a64,64,0,1,1,64,64A64.07,64.07,0,0,1,64,128Zm89.32,96H102.68l-3.91-21.55a79.75,79.75,0,0,0,58.46,0ZM120,128V88a8,8,0,0,1,16,0v32h32a8,8,0,0,1,0,16H128A8,8,0,0,1,120,128Z"/></symbol>
+  <symbol id="i-ease" viewBox="0 0 256 256"><path d="M72,144H32a8,8,0,0,1,0-16H67.72l13.62-20.44a8,8,0,0,1,13.32,0l25.34,38,9.34-14A8,8,0,0,1,136,128h24a8,8,0,0,1,0,16H140.28l-13.62,20.44a8,8,0,0,1-13.32,0L88,126.42l-9.34,14A8,8,0,0,1,72,144ZM178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,.75,0,1.5,0,2.25a8,8,0,1,0,16-.5c0-.58,0-1.17,0-1.75A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46c0,53.61-77.76,102.15-96,112.8-10.83-6.31-42.63-26-66.68-52.21a8,8,0,1,0-11.8,10.82c31.17,34,72.93,56.68,74.69,57.63a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40Z"/></symbol>
+  <symbol id="i-tent" viewBox="0 0 256 256"><path d="M255.31,188.75l-64-144A8,8,0,0,0,184,40H72a8,8,0,0,0-7.31,4.75h0l0,.12v0L.69,188.75A8,8,0,0,0,8,200H248a8,8,0,0,0,7.31-11.25ZM64,184H20.31L64,85.7Zm16,0V85.7L123.69,184Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 256 256"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></symbol>
+  <symbol id="i-run-bold" viewBox="0 0 256 256"><path d="M152,92a36,36,0,1,0-36-36A36,36,0,0,0,152,92Zm0-48a12,12,0,1,1-12,12A12,12,0,0,1,152,44Zm76,93.4a12,12,0,0,1-7,10.91,66,66,0,0,1-21.47,3.78c-14,0-34.25-3.82-59.77-19a177,177,0,0,1-10.27,21C153.12,162.83,188,183.8,188,232a12,12,0,0,1-24,0c0-18.69-6.95-33.06-21.26-43.94-9.16-7-19.55-11-27.43-13.34-.81,1-1.64,2-2.5,2.95-20,22.87-44.82,34.76-72.25,34.76a97.33,97.33,0,0,1-9.75-.49,12,12,0,1,1,2.39-23.88c52.3,5.22,77.48-45.92,85.79-67.75C84.8,102.46,63.74,118.78,63.51,119a12,12,0,0,1-15-18.72C50.08,99,88,69.44,142.75,106.62c43.1,29.31,68.1,19.92,68.5,19.76a12,12,0,0,1,16.75,11Z"/></symbol>
+  <symbol id="i-run-fill" viewBox="0 0 256 256"><path d="M120,56a32,32,0,1,1,32,32A32,32,0,0,1,120,56Zm103.28,74.08a8,8,0,0,0-10.6-4c-.25.12-26.71,10.72-72.18-20.19-52.29-35.54-88-7.77-89.51-6.57a8,8,0,1,0,10,12.48c.26-.21,25.12-19.5,64.07,3.27-4.25,13.35-12.76,31.82-25.25,47-18.56,22.48-41.11,32.56-67,30A8,8,0,0,0,31.2,208a92.29,92.29,0,0,0,9.34.47c27.38,0,52-12.38,71.63-36.18.57-.69,1.14-1.4,1.69-2.1C133.31,175.29,168,190.3,168,232a8,8,0,0,0,16,0c0-24.65-10.08-45.35-29.15-59.86a104.29,104.29,0,0,0-31.31-15.81A169.31,169.31,0,0,0,139,124c26.14,16.09,46.84,20,60.69,20,12.18,0,19.06-3,19.67-3.28A8,8,0,0,0,223.28,130.08Z"/></symbol>
+  <symbol id="i-week-bold" viewBox="0 0 256 256"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Z"/></symbol>
+  <symbol id="i-week-fill" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,48H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z"/></symbol>
+  <symbol id="i-book-bold" viewBox="0 0 256 256"><path d="M232,44H160a43.86,43.86,0,0,0-32,13.85A43.86,43.86,0,0,0,96,44H24A12,12,0,0,0,12,56V200a12,12,0,0,0,12,12H96a20,20,0,0,1,20,20,12,12,0,0,0,24,0,20,20,0,0,1,20-20h72a12,12,0,0,0,12-12V56A12,12,0,0,0,232,44ZM96,188H36V68H96a20,20,0,0,1,20,20V192.81A43.79,43.79,0,0,0,96,188Zm124,0H160a43.71,43.71,0,0,0-20,4.83V88a20,20,0,0,1,20-20h60Z"/></symbol>
+  <symbol id="i-book-fill" viewBox="0 0 256 256"><path d="M240,56V200a8,8,0,0,1-8,8H160a24,24,0,0,0-24,23.94,7.9,7.9,0,0,1-5.12,7.55A8,8,0,0,1,120,232a24,24,0,0,0-24-24H24a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H88a32,32,0,0,1,32,32v87.73a8.17,8.17,0,0,0,7.47,8.25,8,8,0,0,0,8.53-8V80a32,32,0,0,1,32-32h64A8,8,0,0,1,240,56Z"/></symbol>
+</svg>
 <main>
-  <section id="workout" aria-live="polite"></section>
-  <div class="side">
-    <section class="card">
-      <h2>My week</h2>
-      <nav id="week" aria-label="Days"></nav>
-    </section>
-    <section class="card">
-      <h2>Guide</h2>
-      <details>
-        <summary>Every day</summary>
-        <ul>
-          <li>Do today’s workout. On a busy day, do 20 easy minutes instead. Never make up a missed one.</li>
-          <li>Walk for 10 minutes after lunch and 10 minutes after dinner, on every day of the week. Start within about 15 minutes of finishing. Go outside, around the house or on the treadmill at 4.5. Keep it easy enough to chat. You do not need to start a Watch workout.</li>
-          <li>Have sweet drinks or fried snacks at most twice a week in total.</li>
-          <li>Eat a protein food at every meal, such as dal, curd, paneer, soya, eggs, fish or chicken. Fill half your lunch and dinner plate with vegetables.</li>
-          <li>Sleep at least 7 hours.</li>
-        </ul>
-      </details>
-      <details>
-        <summary>Warm-up and cool-down</summary>
-        <ul>
-          <li>The warm-up walk raises your heart rate slowly and gets your legs ready to run.</li>
-          <li>Wednesday and Friday are harder, so their warm-up is 10 minutes. The second half is a brisk walk.</li>
-          <li>The cool-down walk brings your heart rate down gently. Stopping suddenly can make you dizzy.</li>
-        </ul>
-      </details>
-      <details>
-        <summary>Strength</summary>
-        <ul>
-          <li>Use Gym Strength in Apple Fitness+ on Monday and Wednesday, straight after the treadmill or before dinner.</li>
-          <li>When you build a plan, use the settings below. The days cannot move once a plan starts. If yours has other days, do the next workout early.</li>
-          <li>Log your real reps and weight after each set, because the next week is based on them.</li>
-          <li>If the app’s number feels easy, keep going until about two good reps are left, up to about 20.</li>
-          <li>Lower slowly for three seconds to make 3 kg feel harder. For squats, rows and deadlifts, you can use a backpack filled with books instead.</li>
-        </ul>
-        <table>
-          <thead><tr><th scope="col">Setting</th><th scope="col">Choose</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Goal</th><td>Strength and definition</td></tr>
-            <tr><th scope="row">Focus</th><td>Full body</td></tr>
-            <tr><th scope="row">Days</th><td>Mon and Wed</td></tr>
-            <tr><th scope="row">Equipment</th><td>Dumbbells</td></tr>
-            <tr><th scope="row">Length</th><td>5 exercises</td></tr>
-          </tbody>
-        </table>
-      </details>
-      <details>
-        <summary>Apple Watch</summary>
-        <ul>
-          <li>Set these up once as custom workouts with time goals. They stay the same every week. Times below are in minutes.</li>
-          <li>Use Indoor Run on Monday, Wednesday, Friday and Sunday, and Indoor Walk on Tuesday and Thursday.</li>
-        </ul>
-        <table>
-          <thead><tr><th scope="col">Day</th><th scope="col">Warm-up</th><th scope="col">Main part</th><th scope="col">Cool-down</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Mon</th><td>5</td><td>40</td><td>5</td></tr>
-            <tr><th scope="row">Tue</th><td></td><td>35</td><td></td></tr>
-            <tr><th scope="row">Wed</th><td>10</td><td>5 × (3 + 2)</td><td>5</td></tr>
-            <tr><th scope="row">Thu</th><td>5</td><td>25</td><td>5</td></tr>
-            <tr><th scope="row">Fri</th><td>10</td><td>4 × (5 + 2)</td><td>5</td></tr>
-            <tr><th scope="row">Sun</th><td>5</td><td>50</td><td>5</td></tr>
-          </tbody>
-        </table>
-        <ul>
-          <li>In a repeat, the first number is Work and the second is Recovery.</li>
-          <li>Follow the treadmill’s speed. The Watch is less accurate indoors, so turn off its pace alerts.</li>
-          <li>If a speed feels wrong, go by how hard it feels, and change it by 0.2 km/h.</li>
-          <li>End the workout before you start strength.</li>
-        </ul>
-      </details>
-      <details>
-        <summary>When to ease off</summary>
-        <ul>
-          <li>After poor sleep, swap the run for an easy walk or rest.</li>
-          <li>In heat or humidity, slow down until you can talk comfortably.</li>
-          <li>If your legs are still sore at the next run, swap it for Tuesday’s walk.</li>
-          <li>Raise your speed, time or weights one at a time.</li>
-          <li>Stop if pain is in one spot, changes how you run or gets worse as you run. Do not run again until walking is pain-free. Get it checked if it lasts a week, or sooner if it hurts at rest or you limp.</li>
-        </ul>
-      </details>
-    </section>
-    <p class="stop">Stop for chest pain or pressure, fainting or nearly fainting, a racing or irregular heartbeat that does not settle with rest, or breathlessness out of proportion to effort. Get emergency help if you faint, or if it is severe or does not ease within a few minutes. Otherwise, see a doctor before you train again.</p>
-  </div>
+  <section id="view-workout">
+    <nav id="days" aria-label="Days"></nav>
+    <div id="pager"></div>
+  </section>
+  <section id="view-week" class="view" hidden>
+    <h1 tabindex="-1">My week</h1>
+    <nav class="card" id="week" aria-label="My week"></nav>
+  </section>
+  <section id="view-guide" class="view" hidden>
+    <h1 tabindex="-1">Guide</h1>
+    <div class="card">
+    <details>
+      <summary><span class="icon"><svg aria-hidden="true"><use href="#i-day"/></svg></span>Every day<svg class=arrow aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+      <ul>
+        <li>Do today’s workout. On a busy day, do 20 easy minutes instead. Never make up a missed one.</li>
+        <li>Walk for 10 minutes after lunch and 10 minutes after dinner, on every day of the week. Start within about 15 minutes of finishing. Go outside, around the house or on the treadmill at 4.5. Keep it easy enough to chat. You do not need to start a Watch workout.</li>
+        <li>Have sweet drinks or fried snacks at most twice a week in total.</li>
+        <li>Eat a protein food at every meal, such as dal, curd, paneer, soya, eggs, fish or chicken. Fill half your lunch and dinner plate with vegetables.</li>
+        <li>Sleep at least 7 hours.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="icon"><svg aria-hidden="true"><use href="#i-warm"/></svg></span>Warm-up and cool-down<svg class=arrow aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+      <ul>
+        <li>The warm-up walk raises your heart rate slowly and gets your legs ready to run.</li>
+        <li>Wednesday and Friday are harder, so their warm-up is 10 minutes. The second half is a brisk walk.</li>
+        <li>The cool-down walk brings your heart rate down gently. Stopping suddenly can make you dizzy.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="icon"><svg aria-hidden="true"><use href="#i-barbell"/></svg></span>Strength<svg class=arrow aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+      <ul>
+        <li>Use Gym Strength in Apple Fitness+ on Monday and Wednesday, straight after the treadmill or before dinner.</li>
+        <li>When you build a plan, use the settings below. The days cannot move once a plan starts. If yours has other days, do the next workout early.</li>
+        <li>Log your real reps and weight after each set, because the next week is based on them.</li>
+        <li>If the app’s number feels easy, keep going until about two good reps are left, up to about 20.</li>
+        <li>Lower slowly for three seconds to make 3 kg feel harder. For squats, rows and deadlifts, you can use a backpack filled with books instead.</li>
+      </ul>
+      <div class="table"><table>
+        <thead><tr><th scope="col">Setting</th><th scope="col">Choose</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Goal</th><td>Strength and definition</td></tr>
+          <tr><th scope="row">Focus</th><td>Full body</td></tr>
+          <tr><th scope="row">Days</th><td>Mon and Wed</td></tr>
+          <tr><th scope="row">Equipment</th><td>Dumbbells</td></tr>
+          <tr><th scope="row">Length</th><td>5 exercises</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+    <details>
+      <summary><span class="icon"><svg aria-hidden="true"><use href="#i-watch"/></svg></span>Apple Watch<svg class=arrow aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+      <ul>
+        <li>Set these up once as custom workouts with time goals. They stay the same every week. Times below are in minutes.</li>
+        <li>Use Indoor Run on Monday, Wednesday, Friday and Sunday, and Indoor Walk on Tuesday and Thursday.</li>
+      </ul>
+      <div class="table"><table>
+        <thead><tr><th scope="col">Day</th><th scope="col">Warm-up</th><th scope="col">Main part</th><th scope="col">Cool-down</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mon</th><td>5</td><td>40</td><td>5</td></tr>
+          <tr><th scope="row">Tue</th><td></td><td>35</td><td></td></tr>
+          <tr><th scope="row">Wed</th><td>10</td><td>5 × (3 + 2)</td><td>5</td></tr>
+          <tr><th scope="row">Thu</th><td>5</td><td>25</td><td>5</td></tr>
+          <tr><th scope="row">Fri</th><td>10</td><td>4 × (5 + 2)</td><td>5</td></tr>
+          <tr><th scope="row">Sun</th><td>5</td><td>50</td><td>5</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>In a repeat, the first number is Work and the second is Recovery.</li>
+        <li>Follow the treadmill’s speed. The Watch is less accurate indoors, so turn off its pace alerts.</li>
+        <li>If a speed feels wrong, go by how hard it feels, and change it by 0.2 km/h.</li>
+        <li>End the workout before you start strength.</li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="icon"><svg aria-hidden="true"><use href="#i-ease"/></svg></span>When to ease off<svg class=arrow aria-hidden="true"><use href="#i-arrow"/></svg></summary>
+      <ul>
+        <li>After poor sleep, swap the run for an easy walk or rest.</li>
+        <li>In heat or humidity, slow down until you can talk comfortably.</li>
+        <li>If your legs are still sore at the next run, swap it for Tuesday’s walk.</li>
+        <li>Raise your speed, time or weights one at a time.</li>
+        <li>Stop if pain is in one spot, changes how you run or gets worse as you run. Do not run again until walking is pain-free. Get it checked if it lasts a week, or sooner if it hurts at rest or you limp.</li>
+      </ul>
+    </details>
+    </div>
+    <div class="card"><p class="stop">Stop for chest pain or pressure, fainting or nearly fainting, a racing or irregular heartbeat that does not settle with rest, or breathlessness out of proportion to effort. Get emergency help if you faint, or if it is severe or does not ease within a few minutes. Otherwise, see a doctor before you train again.</p></div>
+  </section>
 </main>
-<!-- Raise v when plan.js or style.css changes, or browsers mix the new page with old files for 10 minutes. -->
-<script src="plan.js?v=12"></script>
+<nav id="dock" aria-label="Stride">
+  <a href="#" data-view="workout"><span><svg aria-hidden="true"><use href="#i-run-bold"/></svg><svg aria-hidden="true"><use href="#i-run-fill"/></svg></span>Workout</a>
+  <a href="#week" data-view="week"><span><svg aria-hidden="true"><use href="#i-week-bold"/></svg><svg aria-hidden="true"><use href="#i-week-fill"/></svg></span>Week</a>
+  <a href="#guide" data-view="guide"><span><svg aria-hidden="true"><use href="#i-book-bold"/></svg><svg aria-hidden="true"><use href="#i-book-fill"/></svg></span>Guide</a>
+</nav>
+<!-- Raise v when a script or style.css changes, or browsers mix the new page with old files for 10 minutes. -->
+<script src="plan.js?v=13"></script>
+<script src="app.js?v=1"></script>
 </body>
 </html>
