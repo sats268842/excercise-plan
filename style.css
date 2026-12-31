@@ -6,7 +6,7 @@
 :root{
   color-scheme:light;
   --lavender:#e9e8f8; --navy:#152437; --blue:#8db9f0; --peach:#f5b69e; --lavender2:#c4bfec;
-  --over:#a84f2b; --card:rgba(255,255,255,.72); --icon-tile:#f1f0fa;
+  --over:#8f4022; --card:rgba(255,255,255,.72); --icon-tile:#f1f0fa;
   --ink-muted:rgba(21,36,55,.7); --quiet:rgba(21,36,55,.38); --divider:rgba(21,36,55,.06);
 }
 *{box-sizing:border-box}
