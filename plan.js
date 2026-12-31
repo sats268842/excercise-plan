@@ -26,7 +26,7 @@ const WEEK = [
     main: [...longWarmUp, repeat(5, run(3, 8, 'Fast run'), walk(2)), coolDown],
     what: 'Five fast runs with a walk after each one.',
     why: 'VO2 max is the most oxygen your body can use. Time spent breathing hard raises it, and then your easy speed feels easier.',
-    how: 'You should manage only a few words. On your first two Wednesdays, do four fast runs and walk the fifth.',
+    how: 'You should manage only a few words. On your first two Wednesdays, do four fast runs at 7.6 and walk the fifth.',
     next: 'Raise the fast runs by 0.2 km/h. Stop at 9.0.' },
   { day: 'Thursday', name: 'Brisk walk', watch: 'Indoor Walk', main: [warmUp, ['Brisk walk', 25 * MIN, 6.2], coolDown],
     what: 'A walk at one steady, quick speed.',
