@@ -98,7 +98,7 @@ const chart = d => `<div class="chart" aria-hidden="true">${allSteps(d).map(([, 
 
 const about = ({ what, why, how, next }) => `
   <dl class="about"><dt>What it is</dt><dd>${what}</dd><dt>Why you do it</dt><dd>${why}</dd><dt>How to do it</dt><dd>${how}</dd>
-  ${next ? `<dt>When it feels easy</dt><dd>${next}</dd>` : ''}</dl>`
+  ${next ? `<dt>When it feels easy</dt><dd>${next}</dd>` : ''}<dt>Also every day</dt><dd>Walk for 10 minutes after lunch and 10 minutes after dinner, at an easy pace.</dd></dl>`
 
 function workout(d, isToday) {
   const card = d.main ? `
