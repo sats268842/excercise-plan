@@ -1,92 +1,116 @@
-/* Colours, type, spacing and corners come from the SalaryMap design system. Light only. */
-@font-face{font-family:Paperlogy;src:url(fonts/Paperlogy-7Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Paperlogy;src:url(fonts/Paperlogy-8ExtraBold.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:Inter;src:url(fonts/Inter-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* A running track: tartan red, white lines. A step's height is its time, its width its speed. */
+@font-face{font-family:Archivo;src:url(fonts/Archivo-Variable.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 
 :root{
-  color-scheme:light;
-  --lavender:#e9e8f8; --navy:#152437; --blue:#8db9f0; --peach:#f5b69e; --lavender2:#c4bfec;
-  --over:#8f4022; --card:rgba(255,255,255,.72); --icon-tile:#f1f0fa;
-  --ink-muted:rgba(21,36,55,.7); --quiet:rgba(21,36,55,.38); --divider:rgba(21,36,55,.06);
+  color-scheme:light dark;
+  --red:#c23a22; --deep:#83230f; --peach:#f8c0ab; --white:#fff; --black:#1c100d;
+  --ground:light-dark(#fff,#1c100d); --ink:light-dark(#1c100d,#fff);
+  --soft:light-dark(#66534d,#d3beb8); --line:light-dark(#eadfdb,#46312b); --warn:light-dark(#a92c15,#ffab96);
+  --gutter:20px;
 }
-*{box-sizing:border-box}
-h1,h2,p,ul,ol{margin:0;padding:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+h1,p,ul,ol,dl,dd{margin:0;padding:0}
 ol{list-style:none}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{
-  margin:0;min-height:100vh;color:var(--navy);
-  font:400 .9375rem/1.375rem Inter,system-ui,sans-serif;
-  background:
-    radial-gradient(75% 50% at 0% 0%,rgba(141,185,240,.54),rgba(141,185,240,0)),
-    radial-gradient(75% 50% at 100% 0%,rgba(245,182,158,.36),rgba(245,182,158,0)),
-    radial-gradient(75% 50% at 0% 100%,rgba(245,182,158,.3),rgba(245,182,158,0)),
-    radial-gradient(75% 50% at 100% 100%,rgba(141,185,240,.42),rgba(141,185,240,0)),
-    var(--lavender);
+  margin:0;height:100dvh;display:flex;flex-direction:column-reverse;overflow:hidden;
+  background:var(--ground);color:var(--ink);font:400 1rem/1.5 Archivo,system-ui,sans-serif;
 }
-main{
-  max-width:1000px;margin:auto;display:grid;gap:20px;
-  padding:calc(16px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom));
+main,#view-workout{flex:1;display:flex;flex-direction:column;min-height:0}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:-3px;border-radius:8px}
+h1{font-size:clamp(2.5rem,11vw,3.5rem);line-height:1;font-weight:800;font-stretch:75%;letter-spacing:-.01em;outline:none;text-wrap:balance}
+
+/* Workout, Week, Guide */
+#tabs{display:flex;border-top:1px solid var(--line);padding:0 var(--gutter) env(safe-area-inset-bottom)}
+#tabs a{flex:1;display:grid;justify-items:center;gap:2px;padding:8px 0;font-size:.8125rem;line-height:1rem;font-weight:600;color:var(--soft)}
+#tabs svg{width:24px;height:24px}
+#tabs a[aria-current]{color:var(--warn)}
+
+/* Days */
+#days{display:flex;background:var(--red);color:var(--white);padding:calc(8px + env(safe-area-inset-top)) 12px 4px}
+#days a{flex:1;display:grid;place-items:center;height:44px;border-radius:8px;font-size:.9375rem;font-weight:600;position:relative}
+#days a.today::after{content:"";position:absolute;bottom:5px;width:16px;height:2px;background:currentColor}
+#days a[aria-current]{background:var(--white);color:var(--red)}
+#days a:active,#tabs a:active,#lanes a:active,summary:active{opacity:.6}
+
+#pager{flex:1;min-height:0;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;background:linear-gradient(var(--red) 50%,var(--ground) 50%)}
+#pager::-webkit-scrollbar{display:none}
+article{flex:0 0 100%;overflow:hidden auto;scroll-snap-align:start;scroll-snap-stop:always;background:var(--ground)}
+.field{background:var(--red);color:var(--white);padding:16px var(--gutter) 28px}
+.when{font-weight:600}
+.facts{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.facts dt{font-size:.8125rem;line-height:1.25rem}
+.facts dd{font-size:1.25rem;line-height:1.5rem;font-weight:700;font-stretch:80%;white-space:nowrap}
+
+/* The workout */
+.unit{text-align:right;font-size:.8125rem;line-height:1.25rem;margin-top:16px}
+.track,.track ol{display:grid;gap:3px}
+.step{display:flex;align-items:center;justify-content:space-between;min-height:calc(2.75rem + var(--min)*2.6px)}
+.block{
+  align-self:stretch;width:calc((100% - 60px)*var(--speed));padding:6px 12px;
+  display:flex;flex-direction:column;justify-content:center;line-height:1.125rem;font-size:.9375rem;
+  border-radius:2px;transform-origin:left;animation:run .5s cubic-bezier(.2,.8,.2,1);
 }
-.side{display:grid;gap:20px;align-content:start}
+.block b{font-size:1.25rem;line-height:1.375rem;font-weight:800;font-stretch:80%}
+.walk{background:var(--deep)}
+.easy{background:var(--peach);color:var(--black)}
+.fast{background:var(--white);color:var(--black)}
+.strength{margin-top:12px}
+.strength .block{width:100%;background:var(--black)}
+.speed{font-size:1.75rem;line-height:1;font-weight:800;font-stretch:75%;font-variant-numeric:tabular-nums}
+.repeat{margin:12px 0}
+.repeat p{font-weight:700;padding-bottom:4px}
+@keyframes run{from{transform:scaleX(0)}}
 
-h1,h2,.hero-number,.amount{font-family:Paperlogy,Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-h1{font-size:1.875rem;line-height:2.25rem;font-weight:800;margin-top:4px;outline:none}
-h2{font-size:1.0625rem;line-height:1.375rem;font-weight:700;padding-bottom:4px}
-header{padding-bottom:20px}
-.label,.group{font-size:.75rem;line-height:1rem;font-weight:600;color:var(--ink-muted)}
-.secondary,small{font-size:.75rem;line-height:1rem;color:var(--ink-muted)}
-.hero-number{margin-bottom:4px;font-size:2.625rem;line-height:2.875rem;font-weight:800}
-.amount{font-weight:700;white-space:nowrap;text-align:right}
+.notes{padding:28px var(--gutter) 32px}
+.about{display:grid;gap:20px}
+.about dt{font-weight:700}
+.about dd{color:var(--soft)}
+.stop{margin-top:28px;font-size:.9375rem;color:var(--warn)}
 
-.card{background:var(--card);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:16px 20px 8px}
-.hero{border-radius:22px;padding-bottom:16px}
+/* Week: one lane for each day */
+#view-week,#view-guide{flex:1;overflow:hidden auto;padding:calc(24px + env(safe-area-inset-top)) var(--gutter) 32px}
+#view-week{background:var(--red);color:var(--white)}
+#lanes{margin:20px calc(var(--gutter)*-1) 0;border-bottom:2px solid var(--white)}
+#lanes a{display:grid;grid-template-columns:44px 1fr auto;column-gap:8px;align-items:baseline;padding:12px var(--gutter);border-top:2px solid var(--white);min-height:52px}
+#lanes .day{font-weight:600}
+#lanes .name{font-size:1.25rem;line-height:1.5rem;font-weight:800;font-stretch:80%}
+#lanes small{font-size:.875rem;font-weight:600;font-stretch:100%;margin-left:8px}
+#lanes .total{font-weight:700}
+.bar{grid-column:2/-1;display:flex;gap:3px;margin-top:6px}
+.bar i{flex:1 1 0;font-style:normal;font-size:.8125rem;line-height:1.5rem;padding-left:8px;white-space:nowrap;background:var(--white);color:var(--black);border-radius:2px}
+.bar .lift{background:var(--black);color:var(--white)}
+.bar .rest{background:none;padding:0;margin-left:-3px}
 
-.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--divider)}
-.name{flex:1;min-width:0;font-weight:600}
-small{display:block;font-weight:400}
-.group{padding:16px 0 4px;border-top:1px solid var(--divider)}
-.group + .row,ol > .row:first-child,#week > .row:first-child{border-top:0}
-
-.chart{display:flex;align-items:flex-end;gap:1px;height:112px;margin:20px 0 8px}
-.chart i{flex:1 1 0;min-width:0;border-radius:2px 2px 0 0;transform-origin:bottom;animation:rise .7s ease-out}
-@keyframes rise{from{transform:scaleY(0)}}
-.dot{width:8px;height:8px;border-radius:50%;flex:none}
-.walk{background:var(--lavender2)}
-.easy{background:var(--blue)}
-.fast{background:var(--peach)}
-.speed{width:72px;flex:none}
-.about{margin:4px 0 0;padding-top:16px;border-top:1px solid var(--divider)}
-.about:only-child{border:0;padding:0;margin:0}
-.about dt{font-weight:600}
-.about dd{margin:0;color:var(--ink-muted)}
-.about dd + dt{margin-top:12px}
-
-a.row{color:inherit;text-decoration:none;min-height:60px}
-/* The wash of the picked row reaches 12 past the row on each side. */
-a.row{margin:0 -12px;padding-inline:12px}
-a.row:hover,a.row[aria-current]{background:var(--lavender);border-radius:10px}
-.day{width:36px;height:36px;flex:none;border-radius:10px;background:var(--icon-tile);display:grid;place-items:center;font-size:.6875rem;font-weight:600}
-.day.today{background:var(--navy);color:var(--lavender)}
-.arrow{width:12px;height:12px;flex:none;fill:var(--quiet)}
-
-details + details{border-top:1px solid var(--divider)}
-summary{display:flex;align-items:center;min-height:52px;font-weight:600;cursor:pointer;list-style:none}
+/* Guide */
+.topics{margin-top:16px;border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;min-height:60px;font-size:1.25rem;font-weight:700;font-stretch:85%;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:7px;height:7px;margin:0 4px 4px auto;border:solid var(--quiet);border-width:0 2px 2px 0;transform:rotate(45deg)}
-details[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
-details ul{padding:0 0 16px 18px;color:var(--ink-muted)}
-li + li:not(.row,.group){margin-top:8px}
-table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:.8125rem;font-variant-numeric:tabular-nums}
-th,td{padding:8px 0;border-top:1px solid var(--divider);text-align:right;white-space:nowrap;font-weight:400}
-th:first-child{text-align:left}
-th + th,td{padding-left:8px}
-thead th{border:0;color:var(--ink-muted);font-size:.75rem}
-
-.stop{font-size:.8125rem;line-height:1.25rem;color:var(--over);padding:0 20px}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:10px}
+summary::after{content:"";width:9px;height:9px;margin:0 4px 5px 12px;flex:none;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);margin-bottom:-5px}
+details ul{padding:0 0 20px 20px;color:var(--soft)}
+details li + li{margin-top:10px}
+.table{overflow-x:auto;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 0 10px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap;font-weight:400}
+th:first-child{text-align:left;padding-left:0;font-weight:600}
+thead th{border:0;font-size:.8125rem;color:var(--soft);font-weight:400!important}
 
 @media(min-width:820px){
-  main{grid-template-columns:1.15fr 1fr;gap:32px;padding-top:40px}
-  .side{padding-top:76px} /* lines the week up with the workout card, under the title */
+  :root{--gutter:max(40px,calc((100vw - 1120px)/2))}
+  body{flex-direction:column}
+  #tabs{border:0;border-bottom:1px solid var(--line);justify-content:flex-start;gap:32px}
+  #tabs a{flex:none;display:flex;align-items:center;min-height:56px;gap:8px;font-size:1rem}
+  #days{padding:12px calc(var(--gutter) - 12px) 4px;justify-content:flex-start}
+  #days a{flex:0 0 72px}
+  article{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:minmax(100%,auto)}
+  .field{padding-right:48px}
+  .notes{padding-left:48px}
+  #view-guide > *{max-width:720px}
+  .facts{justify-content:flex-start;gap:48px}
+  h1{font-size:3.5rem}
 }
-@media(prefers-reduced-motion:reduce){.chart i{animation:none}}
+@media(prefers-reduced-motion:reduce){.block{animation:none}}

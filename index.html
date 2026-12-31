@@ -3,99 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e9e8f8">
+<meta name="theme-color" content="#c23a22">
 <title>Stride</title>
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
+<nav id="tabs" aria-label="Stride">
+  <a href="#" data-view="workout"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M152,88a32,32,0,1,0-32-32A32,32,0,0,0,152,88Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,40Zm67.31,100.68c-.61.28-7.49,3.28-19.67,3.28-13.85,0-34.55-3.88-60.69-20a169.31,169.31,0,0,1-15.41,32.34,104.29,104.29,0,0,1,31.31,15.81C173.92,186.65,184,207.35,184,232a8,8,0,0,1-16,0c0-41.7-34.69-56.71-54.14-61.85-.55.7-1.12,1.41-1.69,2.1-19.64,23.8-44.25,36.18-71.63,36.18A92.29,92.29,0,0,1,31.2,208,8,8,0,0,1,32.8,192c25.92,2.58,48.47-7.49,67-30,12.49-15.14,21-33.61,25.25-47C86.13,92.35,61.27,111.63,61,111.84A8,8,0,1,1,51,99.36c1.5-1.2,37.22-29,89.51,6.57,45.47,30.91,71.93,20.31,72.18,20.19a8,8,0,1,1,6.63,14.56Z"/></svg>Workout</a>
+  <a href="#week" data-view="week"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></svg>Week</a>
+  <a href="#guide" data-view="guide"><svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg>Guide</a>
+</nav>
 <main>
-  <section id="workout" aria-live="polite"></section>
-  <div class="side">
-    <section class="card">
-      <h2>My week</h2>
-      <nav id="week" aria-label="Days"></nav>
-    </section>
-    <section class="card">
-      <h2>Guide</h2>
-      <details>
-        <summary>Every day</summary>
-        <ul>
-          <li>Do today’s workout. On a busy day, do 20 easy minutes instead. Never make up a missed one.</li>
-          <li>Walk for 10 minutes after lunch and 10 minutes after dinner, on every day of the week. Start within about 15 minutes of finishing. Go outside, around the house or on the treadmill at 4.5. Keep it easy enough to chat. You do not need to start a Watch workout.</li>
-          <li>Have sweet drinks or fried snacks at most twice a week in total.</li>
-          <li>Eat a protein food at every meal, such as dal, curd, paneer, soya, eggs, fish or chicken. Fill half your lunch and dinner plate with vegetables.</li>
-          <li>Sleep at least 7 hours.</li>
-        </ul>
-      </details>
-      <details>
-        <summary>Warm-up and cool-down</summary>
-        <ul>
-          <li>The warm-up walk raises your heart rate slowly and gets your legs ready to run.</li>
-          <li>Wednesday and Friday are harder, so their warm-up is 10 minutes. The second half is a brisk walk.</li>
-          <li>The cool-down walk brings your heart rate down gently. Stopping suddenly can make you dizzy.</li>
-        </ul>
-      </details>
-      <details>
-        <summary>Strength</summary>
-        <ul>
-          <li>Use Gym Strength in Apple Fitness+ on Monday and Wednesday, straight after the treadmill or before dinner.</li>
-          <li>When you build a plan, use the settings below. The days cannot move once a plan starts. If yours has other days, do the next workout early.</li>
-          <li>Log your real reps and weight after each set, because the next week is based on them.</li>
-          <li>If the app’s number feels easy, keep going until about two good reps are left, up to about 20.</li>
-          <li>Lower slowly for three seconds to make 3 kg feel harder. For squats, rows and deadlifts, you can use a backpack filled with books instead.</li>
-        </ul>
-        <table>
-          <thead><tr><th scope="col">Setting</th><th scope="col">Choose</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Goal</th><td>Strength and definition</td></tr>
-            <tr><th scope="row">Focus</th><td>Full body</td></tr>
-            <tr><th scope="row">Days</th><td>Mon and Wed</td></tr>
-            <tr><th scope="row">Equipment</th><td>Dumbbells</td></tr>
-            <tr><th scope="row">Length</th><td>5 exercises</td></tr>
-          </tbody>
-        </table>
-      </details>
-      <details>
-        <summary>Apple Watch</summary>
-        <ul>
-          <li>Set these up once as custom workouts with time goals. They stay the same every week. Times below are in minutes.</li>
-          <li>Use Indoor Run on Monday, Wednesday, Friday and Sunday, and Indoor Walk on Tuesday and Thursday.</li>
-        </ul>
-        <table>
-          <thead><tr><th scope="col">Day</th><th scope="col">Warm-up</th><th scope="col">Main part</th><th scope="col">Cool-down</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Mon</th><td>5</td><td>40</td><td>5</td></tr>
-            <tr><th scope="row">Tue</th><td></td><td>35</td><td></td></tr>
-            <tr><th scope="row">Wed</th><td>10</td><td>5 × (3 + 2)</td><td>5</td></tr>
-            <tr><th scope="row">Thu</th><td>5</td><td>25</td><td>5</td></tr>
-            <tr><th scope="row">Fri</th><td>10</td><td>4 × (5 + 2)</td><td>5</td></tr>
-            <tr><th scope="row">Sun</th><td>5</td><td>50</td><td>5</td></tr>
-          </tbody>
-        </table>
-        <ul>
-          <li>In a repeat, the first number is Work and the second is Recovery.</li>
-          <li>Follow the treadmill’s speed. The Watch is less accurate indoors, so turn off its pace alerts.</li>
-          <li>If a speed feels wrong, go by how hard it feels, and change it by 0.2 km/h.</li>
-          <li>End the workout before you start strength.</li>
-        </ul>
-      </details>
-      <details>
-        <summary>When to ease off</summary>
-        <ul>
-          <li>After poor sleep, swap the run for an easy walk or rest.</li>
-          <li>In heat or humidity, slow down until you can talk comfortably.</li>
-          <li>If your legs are still sore at the next run, swap it for Tuesday’s walk.</li>
-          <li>Raise your speed, time or weights one at a time.</li>
-          <li>Stop if pain is in one spot, changes how you run or gets worse as you run. Do not run again until walking is pain-free. Get it checked if it lasts a week, or sooner if it hurts at rest or you limp.</li>
-        </ul>
-      </details>
-    </section>
+  <section id="view-workout">
+    <nav id="days" aria-label="Days"></nav>
+    <div id="pager"></div>
+  </section>
+  <section id="view-week" hidden>
+    <h1 tabindex="-1">My week</h1>
+    <ol id="lanes"></ol>
+  </section>
+  <section id="view-guide" hidden>
+    <h1 tabindex="-1">Guide</h1>
+    <div class="topics">
+    <details open>
+      <summary>Every day</summary>
+      <ul>
+        <li>Do today’s workout. On a busy day, do 20 easy minutes instead. Never make up a missed one.</li>
+        <li>Walk for 10 minutes after lunch and 10 minutes after dinner, on every day of the week. Start within about 15 minutes of finishing. Go outside, around the house or on the treadmill at 4.5. Keep it easy enough to chat. You do not need to start a Watch workout.</li>
+        <li>Have sweet drinks or fried snacks at most twice a week in total.</li>
+        <li>Eat a protein food at every meal, such as dal, curd, paneer, soya, eggs, fish or chicken. Fill half your lunch and dinner plate with vegetables.</li>
+        <li>Sleep at least 7 hours.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Warm-up and cool-down</summary>
+      <ul>
+        <li>The warm-up walk raises your heart rate slowly and gets your legs ready to run.</li>
+        <li>Wednesday and Friday are harder, so their warm-up is 10 minutes. The second half is a brisk walk.</li>
+        <li>The cool-down walk brings your heart rate down gently. Stopping suddenly can make you dizzy.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Strength</summary>
+      <ul>
+        <li>Use Gym Strength in Apple Fitness+ on Monday and Wednesday, straight after the treadmill or before dinner.</li>
+        <li>When you build a plan, use the settings below. The days cannot move once a plan starts. If yours has other days, do the next workout early.</li>
+        <li>Log your real reps and weight after each set, because the next week is based on them.</li>
+        <li>If the app’s number feels easy, keep going until about two good reps are left, up to about 20.</li>
+        <li>Lower slowly for three seconds to make 3 kg feel harder. For squats, rows and deadlifts, you can use a backpack filled with books instead.</li>
+      </ul>
+      <div class="table"><table>
+        <thead><tr><th scope="col">Setting</th><th scope="col">Choose</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Goal</th><td>Strength and definition</td></tr>
+          <tr><th scope="row">Focus</th><td>Full body</td></tr>
+          <tr><th scope="row">Days</th><td>Mon and Wed</td></tr>
+          <tr><th scope="row">Equipment</th><td>Dumbbells</td></tr>
+          <tr><th scope="row">Length</th><td>5 exercises</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+    <details>
+      <summary>Apple Watch</summary>
+      <ul>
+        <li>Set these up once as custom workouts with time goals. They stay the same every week. Times below are in minutes.</li>
+        <li>Use Indoor Run on Monday, Wednesday, Friday and Sunday, and Indoor Walk on Tuesday and Thursday.</li>
+      </ul>
+      <div class="table"><table>
+        <thead><tr><th scope="col">Day</th><th scope="col">Warm-up</th><th scope="col">Main part</th><th scope="col">Cool-down</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mon</th><td>5</td><td>40</td><td>5</td></tr>
+          <tr><th scope="row">Tue</th><td></td><td>35</td><td></td></tr>
+          <tr><th scope="row">Wed</th><td>10</td><td>5 × (3 + 2)</td><td>5</td></tr>
+          <tr><th scope="row">Thu</th><td>5</td><td>25</td><td>5</td></tr>
+          <tr><th scope="row">Fri</th><td>10</td><td>4 × (5 + 2)</td><td>5</td></tr>
+          <tr><th scope="row">Sun</th><td>5</td><td>50</td><td>5</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>In a repeat, the first number is Work and the second is Recovery.</li>
+        <li>Follow the treadmill’s speed. The Watch is less accurate indoors, so turn off its pace alerts.</li>
+        <li>If a speed feels wrong, go by how hard it feels, and change it by 0.2 km/h.</li>
+        <li>End the workout before you start strength.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>When to ease off</summary>
+      <ul>
+        <li>After poor sleep, swap the run for an easy walk or rest.</li>
+        <li>In heat or humidity, slow down until you can talk comfortably.</li>
+        <li>If your legs are still sore at the next run, swap it for Tuesday’s walk.</li>
+        <li>Raise your speed, time or weights one at a time.</li>
+        <li>Stop if pain is in one spot, changes how you run or gets worse as you run. Do not run again until walking is pain-free. Get it checked if it lasts a week, or sooner if it hurts at rest or you limp.</li>
+      </ul>
+    </details>
+    </div>
     <p class="stop">Stop for chest pain or pressure, fainting or nearly fainting, a racing or irregular heartbeat that does not settle with rest, or breathlessness out of proportion to effort. Get emergency help if you faint, or if it is severe or does not ease within a few minutes. Otherwise, see a doctor before you train again.</p>
-  </div>
+  </section>
 </main>
-<!-- Raise v when plan.js or style.css changes, or browsers mix the new page with old files for 10 minutes. -->
-<script src="plan.js?v=12"></script>
+<!-- Raise v when a script or style.css changes, or browsers mix the new page with old files for 10 minutes. -->
+<script src="plan.js?v=13"></script>
+<script src="app.js?v=1"></script>
 </body>
 </html>
