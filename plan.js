@@ -49,6 +49,14 @@ const WEEK = [
     next: 'Raise the speed by 0.2 km/h. Stop at 6.8, so it stays slower than your tempo run.' }
 ]
 
+// The plan starts on Friday 1 January 2027, the day after a hard run, so that Friday is a walk.
+// This stops by itself on 2 January and can then be deleted.
+if (new Date() < new Date(2027, 0, 2)) {
+  WEEK[4] = { ...WEEK[3], day: 'Friday',
+    what: 'A walk at one steady, quick speed. Your plan starts on this day, 1 January.',
+    why: 'You did a hard run the day before, so your legs need an easy day. Tempo starts next Friday.' }
+}
+
 const $ = selector => document.querySelector(selector)
 const short = d => d.day.slice(0, 3)
 const todayIndex = () => (new Date().getDay() + 6) % 7
