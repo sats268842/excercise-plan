@@ -4,6 +4,8 @@
 // A step is [name, seconds, km/h]. A repeat is { times, steps }.
 const MIN = 60
 const STRENGTH_MIN = 30
+// Late afternoon: the body is warm, lunch has settled, and it ends well before sleep.
+const BEST_TIME = '5–7 pm'
 
 const warmUp = ['Warm-up walk', 5 * MIN, 4.5]
 const longWarmUp = [warmUp, ['Brisk walk', 5 * MIN, 6.2]]

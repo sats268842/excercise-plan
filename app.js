@@ -74,7 +74,8 @@ function picture(d) {
 
 const stat = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`
 const hero = d => `<section class="card hero">${picture(d)}${d.main ? `<dl class="stats">
-  ${stat('Total', `${totalMin(d)} min`)}${stat('Distance, about', `${km(d).toFixed(1)} km`)}</dl>` : ''}</section>`
+  ${stat('Total', `${totalMin(d)} min`)}${stat('Distance, about', `${km(d).toFixed(1)} km`)}
+  ${stat('Best time', BEST_TIME)}</dl>` : ''}</section>`
 
 const how = ({ what, why, how }) => `<section class="card text"><h2>How to do it</h2><p>${how}</p>
   <details><summary class="link">About this day${icon('arrow', 'arrow')}</summary>
