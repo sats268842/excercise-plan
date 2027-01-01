@@ -41,7 +41,7 @@ small{display:block;margin-top:4px;font:400 .75rem/1rem Inter,sans-serif;letter-
 .card{background:var(--card);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:16px 20px 8px}
 .hero{border-radius:22px;padding:0;overflow:hidden}
 .picture{display:block;width:100%;height:176px}
-.stats{display:flex;flex-wrap:wrap;gap:12px 32px;padding:16px 20px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 20px;padding:16px 20px}
 dd{margin-top:4px;font-size:1.375rem;line-height:1.75rem;font-weight:800;white-space:nowrap}
 
 /* List row */
