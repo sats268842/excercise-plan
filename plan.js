@@ -22,7 +22,7 @@ const WEEK = [
     why: 'It keeps you moving while your legs recover from Monday’s run and strength.',
     how: 'Keep it gentle. If it feels like exercise, slow down.' },
   { day: 'Wednesday', name: 'VO2 max intervals', watch: 'Indoor Run', strength: true,
-    main: [...longWarmUp, repeat(5, run(3, 8, 'Fast run'), walk(2)), coolDown],
+    main: [...longWarmUp, repeat(5, run(3, 7.5, 'Fast run'), walk(2)), coolDown],
     what: 'Five fast runs with a walk after each one.',
     why: 'VO2 max is the most oxygen your body can use. Time spent breathing hard raises it, and then your easy speed feels easier.',
     how: 'You should manage only a few words. If you cannot finish the session, walk through the last fast run.' },
